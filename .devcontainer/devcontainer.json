@@ -1,0 +1,32 @@
+{
+  "name": "Lean 4 development",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "CCACHE_DIR": "/home/vscode/.ccache",
+    "CCACHE_TEMPDIR": "/tmp/ccache",
+    "CTEST_OUTPUT_ON_FAILURE": "1"
+  },
+  "mounts": [
+    "source=${localWorkspaceFolderBasename}-ccache,target=/home/vscode/.ccache,type=volume"
+  ],
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postAttachCommand": "bash .devcontainer/setup-elan.sh --quiet || true",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "leanprover.lean4",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "cmake.buildDirectory": "${workspaceFolder}/build/release",
+        "cmake.configureOnOpen": false,
+        "cmake.generator": "Unix Makefiles",
+        "files.insertFinalNewline": true,
+        "files.trimTrailingWhitespace": true
+      }
+    }
+  }
+}
